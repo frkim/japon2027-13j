@@ -36,7 +36,7 @@ const externalLink = (href, label) => `<a href="${href}" target="_blank" rel="no
 function stageThumbnail(day, stage) {
   const place = mapPlaces.find(({ id }) => id === stage.placeId);
   const image = place?.image ?? day.image;
-  const photo = image.match(/^\/([\w-]+)\.(?:png|jpg)$/);
+  const photo = image.match(/^\/([\w-]+)\.(?:png|jpg|webp)$/);
   const src = photo ? `/thumbnails/${photo[1]}.webp` : '/fuji.svg';
   const alt = place?.imageAlt ?? (photo ? day.alt : 'Estampe du mont Fuji au soleil levant');
   return `<div class="day-thumbnail"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" width="640" height="420"></div>`;

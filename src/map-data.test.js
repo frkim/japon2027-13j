@@ -48,20 +48,22 @@ test('all markers have descriptive images using existing public files or HTTPS U
 });
 
 test('dedicated destination photos are reused without substituting other cities', () => {
-  const photoIds = ['osaka', 'koya', 'nara', 'kyoto', 'himeji', 'hikone', 'kamakura', 'tokyo'];
+  const photoIds = ['osaka', 'koya', 'nara', 'kyoto', 'uji', 'himeji', 'hikone', 'nagoya', 'yaizu', 'hakone', 'kamakura', 'tokyo'];
   for (const id of photoIds) {
     const place = mapPlaces.find((entry) => entry.id === id);
-    assert.equal(place.image, photos[id], id);
+    const expected = id === 'uji' ? photos.uji
+      : id === 'nagoya' ? photos.nagoya
+      : id === 'yaizu' ? photos.yaizu
+      : id === 'hakone' ? photos.fuji
+      : photos[id];
+    assert.equal(place.image, expected, id);
     assert.doesNotMatch(place.imageAlt, /illustration/i, id);
   }
 });
 
-test('cities without dedicated photos use an explicitly labeled landscape illustration', () => {
-  for (const id of ['uji', 'nagoya', 'yaizu', 'hakone']) {
-    const place = mapPlaces.find((entry) => entry.id === id);
-    assert.equal(place.image, '/landscape.svg', id);
-    assert.equal(place.imageAlt, `Illustration de paysage japonais pour l’étape à ${place.name}, et non une photographie de la ville`, id);
-  }
+test('all itinerary cities use dedicated stock photos', () => {
+  const itineraryCities = mapPlaces.filter(({ category }) => category !== 'stay');
+  assert.ok(itineraryCities.every((place) => place.image !== '/landscape.svg'));
 });
 
 test('geographic markers match all itinerary stops and their days', () => {
