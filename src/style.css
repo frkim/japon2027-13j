@@ -43,18 +43,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 nav { display: flex; gap: clamp(18px, 2.2vw, 35px); align-self: stretch; }
 nav a { display: flex; align-items: center; font-size: 1rem; font-weight: 550; position: relative; }
 nav a:hover, nav a.active { color: var(--red); }
-nav a.active::after { content: ''; width: 100%; height: 2px; background: var(--red); position: absolute; bottom: 15px; }
+nav a::after { content: ''; width: 100%; height: 2px; background: var(--red); position: absolute; bottom: 15px; transform: scaleX(0); transition: transform .25s; }
+nav a:is(.active, :hover, :focus-visible)::after { transform: scaleX(1); }
 .header-actions, .print-button, .map-link, .hero-actions { display: flex; align-items: center; gap: 10px; }
 .repo-link { display: grid; place-items: center; width: 44px; height: 44px; }
 .repo-link .icon { width: 25px; height: 25px; }
 .repo-link:hover, .map-link:hover { color: var(--red); }
+.repo-link, .map-link, .print-button, .filter, .day-date-pill { transition: color .2s, background-color .2s; }
+.print-button:hover, .day-date-pill:hover { background: var(--red); }
 .print-button { background: var(--ink); color: white; padding: 10px 17px; border-radius: 6px; font-size: 1rem; font-weight: 550; min-height: 44px; }
 .print-button .icon { width: 18px; height: 18px; }
 .menu-button { display: none; background: transparent; min-width: 44px; min-height: 44px; }
 .hero { position: relative; display: grid; align-items: center; min-height: clamp(580px, 46vw, 740px); background: #faf2e3; overflow: hidden; }
 .hero-art { position: absolute; inset: 0 0 0 auto; width: min(73%, 1110px); mask-image: linear-gradient(90deg, transparent, #0002 16%, black 47%); }
 .hero-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: right bottom; animation: hero-zoom 1.8s ease-out both; }
-.hero-content { position: relative; width: min(1240px, calc(100% - 96px)); margin: auto; padding: 58px 0; animation: enter 1s .1s both; }
+.hero-content { position: relative; width: min(1240px, calc(100% - 96px)); margin: auto; padding: 58px 0; }
+.hero-content > * { animation: enter .65s ease-out backwards; }
+.hero-content h1 { animation-delay: .08s; }
+.hero-description { animation-delay: .16s; }
+.hero-actions { animation-delay: .24s; }
 .eyebrow { font-size: 1rem; font-weight: 650; letter-spacing: 1.5px; color: var(--red); line-height: 1.8; margin: 0 0 16px; }
 .hero-eyebrow, .section-heading .eyebrow, .intro .eyebrow { display: flex; gap: 14px; align-items: center; }
 .hero-eyebrow::before, .section-heading .eyebrow::before, .intro .eyebrow::before { content: ''; width: 40px; height: 2px; background: currentColor; }
@@ -187,7 +194,7 @@ summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 .day-date-pill { position: relative; display: flex; align-items: center; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin-bottom: 20px; padding: 10px 18px; background: var(--ink); color: white; border-radius: 30px; font-size: 1rem; font-weight: 600; }
 .day-date-pill .icon { width: 18px; height: 18px; }
-.day-chevron { transform: rotate(-90deg); }
+.day-chevron { transform: rotate(-90deg); transition: transform .25s; }
 .day-card[open] .day-chevron { transform: none; }
 .day-preview { position: relative; display: grid; grid-template-columns: 30% 1fr; column-gap: 28px; margin-left: 56px; padding: 22px; background: #fffefa; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 14px #142e4409; }
 .day-preview + .day-preview { margin-top: 20px; }
@@ -208,8 +215,9 @@ summary::-webkit-details-marker { display: none; }
 .day-preview-actions button { min-height: 44px; }
 .day-image-wrap { position: relative; height: 300px; overflow: hidden; background: #dae0d4; border-radius: 7px; margin-bottom: 20px; }
 .day-image-wrap::after, .hotel-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #132d3528, transparent); pointer-events: none; }
-.day-image-wrap img, .hotel-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
-.hotel-card:hover img { transform: scale(1.045); }
+.day-image-wrap img, .hotel-image img { width: 100%; height: 100%; object-fit: cover; }
+.hotel-image img, .day-thumbnail img { transition: transform .6s; }
+.hotel-card:hover img, .day-preview:focus-within img, .day-preview:hover img { transform: scale(1.045); }
 .day-route { font-size: 1rem; color: var(--muted); line-height: 1.7; min-height: 18px; }
 .place-link { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
 .place-link:hover { text-decoration-thickness: 2px; }
@@ -220,6 +228,7 @@ summary::-webkit-details-marker { display: none; }
 .day-stay .icon { margin-top: 5px; }
 .day-dialog { width: min(640px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 12px; background: #fffefa; color: var(--ink); overflow-y: auto; }
 .day-dialog::backdrop { background: #132229aa; }
+.day-dialog[open], .info-accordion[open] > div { animation: enter .25s ease-out; }
 .day-dialog-header { padding: 16px 20px 24px; background: var(--ink); color: white; text-align: center; }
 .day-dialog-controls { display: flex; align-items: center; justify-content: space-between; font-size: 1rem; margin-bottom: 18px; }
 .day-dialog-header button { min-width: 44px; min-height: 44px; border: 1px solid #ffffff70; border-radius: 50%; background: #ffffff20; color: white; font-size: 1.5rem; }
@@ -308,6 +317,23 @@ summary::-webkit-details-marker { display: none; }
 .closing > span { font-family: 'Noto Serif JP', serif; }
 @keyframes enter { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes hero-zoom { from { transform: scale(1.04); } to { transform: scale(1); } }
+@keyframes petal {
+  0% { opacity: 0; transform: rotate(40deg); }
+  20%, 75% { opacity: .9; }
+  50% { transform: translate(-7vw, 12vw) rotate(210deg); }
+  100% { opacity: 0; transform: translate(-4vw, 26vw) rotate(420deg); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-art::before, .hero-art::after { content: ''; position: absolute; z-index: 1; top: 12%; right: 12%; width: 1.4%; aspect-ratio: 1.6; border-radius: 90% 10%; background: #f19480; animation: petal 4s ease-in-out both; }
+  .hero-art::after { top: 19%; right: 4%; animation-duration: 3.5s; animation-delay: .8s; }
+  @supports (animation-timeline: scroll()) {
+    @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .site-header::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--red); transform-origin: left; animation: progress linear both; animation-timeline: scroll(root); }
+  }
+  @supports (animation-timeline: view()) {
+    .day-preview, .hotel-card { animation: enter ease-out backwards; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  }
+}
 @media (max-width: 1120px) {
   .header-inner { padding-inline: 28px; gap: 20px; }
   .menu-button { display: block; order: 2; }
@@ -315,7 +341,7 @@ summary::-webkit-details-marker { display: none; }
   nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 15px 20px #0000000a; padding: 12px 24px 22px; }
   nav.is-open { display: flex; flex-direction: column; gap: 0; }
   nav a { padding: 15px 5px; min-height: 44px; }
-  nav a.active::after { display: none; }
+  nav a::after { display: none; }
 }
 @media (max-width: 1250px) {
   .container, .hero-content { width: calc(100% - 64px); }
@@ -438,6 +464,10 @@ summary::-webkit-details-marker { display: none; }
   .footer-inner { flex-wrap: wrap; gap: 25px; }
   .footer-inner > p { margin-left: auto; text-align: right; }
   .footer-inner > div:last-child { width: 100%; text-align: center; border-top: 1px solid var(--line); padding-top: 20px; }
+}
+@media (max-width: 370px) {
+  .hero-eyebrow { letter-spacing: 0; }
+  .hero-eyebrow::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

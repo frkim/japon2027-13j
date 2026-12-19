@@ -8,6 +8,8 @@ euros/yens et impression de l’intégralité du carnet, même après filtrage.
 Les textes principaux sont affichés en 18 px et les informations secondaires en
 16 px avec les réglages par défaut du navigateur, y compris sur mobile. Les
 tailles en `rem` respectent la taille de police choisie dans le navigateur.
+Les animations de la couverture, des fiches et de la frise respectent la
+préférence de réduction des animations du système.
 
 Le programme se lit sur une frise verticale avec des dates repliables. Une même
 journée peut regrouper plusieurs vignettes illustrées, une par étape, dans l’ordre du parcours.

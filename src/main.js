@@ -65,7 +65,7 @@ document.querySelector('#app').innerHTML = `
     <section id="accueil" class="hero" aria-labelledby="hero-title">
       <div class="hero-art"><img class="hero-image" src="/fuji.svg" alt="Estampe du mont Fuji au soleil levant, entre lac, pagode et cerisiers" fetchpriority="high"></div>
       <div class="hero-content">
-        <p class="eyebrow hero-eyebrow">CARNET DE VOYAGE &nbsp;·&nbsp; MAI 2027</p>
+        <p class="eyebrow hero-eyebrow">CARNET DE VOYAGE &nbsp;·&nbsp; MAI&nbsp;2027</p>
         <h1 id="hero-title">Merveilles<br>du <em>Japon.</em></h1>
         <p class="hero-description">Des temples paisibles de Kyoto aux lumières de Tokyo.<br> Treize jours pour rencontrer un pays extraordinaire.</p>
         <div class="hero-actions">
