@@ -43,6 +43,14 @@ const source = readFileSync(new URL('./main.js', import.meta.url), 'utf8')
   .replace(/^import .*;\r?$/gm, '');
 runInNewContext(source, { ...data, linkPlaces, document: { querySelector: () => app } });
 
+test('the header has an accessible icon link to the travel journal repository', () => {
+  const header = app.innerHTML.match(/<header[\s\S]*?<\/header>/)[0];
+  const link = header.match(/<a [^>]*href="https:\/\/github\.com\/frkim\/japon2027-13j"[^>]*>[\s\S]*?<\/a>/)[0];
+  assert.match(link, /aria-label="[^"]*GitHub[^"]*"/);
+  assert.match(link, /<svg [^>]*aria-hidden="true"/);
+  assert.match(link, /rel="noopener noreferrer"/);
+});
+
 test('accommodation cities and places in their descriptions link to Google Maps', () => {
   const section = app.innerHTML.match(/<section id="hebergements"[\s\S]*?<\/section>/)[0];
   const cards = [...section.matchAll(/<article class="hotel-card">([\s\S]*?)<\/article>/g)];
