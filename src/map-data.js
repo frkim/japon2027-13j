@@ -35,7 +35,7 @@ export const mapPlaces = [
   },
   {
     id: 'uji', name: 'Uji', category: 'excursion',
-    image: '/landscape.svg', imageAlt: 'Illustration de paysage japonais pour l’étape à Uji, et non une photographie de la ville',
+    image: photos.uji, imageAlt: 'Paysage de Uji, célèbre pour son thé et ses traditions',
     coordinates: [34.8845, 135.7997], days: [5],
     description: 'Étape du circuit à J5 dans la boucle Kyoto, Uji, Himeji, Kyoto.',
   },
@@ -53,19 +53,19 @@ export const mapPlaces = [
   },
   {
     id: 'nagoya', name: 'Nagoya', category: 'visit',
-    image: '/landscape.svg', imageAlt: 'Illustration de paysage japonais pour l’étape à Nagoya, et non une photographie de la ville',
+    image: photos.nagoya, imageAlt: 'Vue de Nagoya à l’arrivée du circuit',
     coordinates: [35.1815, 136.9066], days: [6, 7],
     description: 'Arrivée à J6 pour une nuit, puis départ vers Yaizu à J7.',
   },
   {
     id: 'yaizu', name: 'Yaizu', category: 'excursion',
-    image: '/landscape.svg', imageAlt: 'Illustration de paysage japonais pour l’étape à Yaizu, et non une photographie de la ville',
+    image: photos.yaizu, imageAlt: 'Étape de Yaizu sur la côte avant Hakone',
     coordinates: [34.8669, 138.3232], days: [7],
     description: 'Étape du circuit à J7 entre Nagoya et Hakone.',
   },
   {
     id: 'hakone', name: 'Hakone', category: 'visit',
-    image: '/landscape.svg', imageAlt: 'Illustration de paysage japonais pour l’étape à Hakone, et non une photographie de la ville',
+    image: photos.fuji, imageAlt: 'Paysage de Hakone avec le Mont Fuji',
     coordinates: [35.2324, 139.1069], days: [7, 8],
     description: 'Arrivée à J7 pour une nuit en ryokan, puis départ à J8.',
   },
