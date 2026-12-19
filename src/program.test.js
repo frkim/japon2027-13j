@@ -21,6 +21,13 @@ test('descriptions link itinerary cities, aliases, hotels and airports to specif
   assert.ok(linkPlaces('Tokyo Narita').includes(encodeURIComponent('Aéroport international de Narita, Japon')));
 });
 
+test('the final arrival day uses the original Fuji illustration', () => {
+  const arrivalDay = data.days.find(({ day }) => day === 13);
+  assert.equal(arrivalDay.title, 'Des souvenirs plein les valises');
+  assert.equal(arrivalDay.image, '/fuji.svg');
+  assert.ok(statSync(new URL('../public/fuji.svg', import.meta.url)).isFile());
+});
+
 test('place links preserve punctuation, repeated names and case without matching parts of other words', () => {
   const html = linkPlaces('Nara, Kyoto › Nara ; TOKYO. Mont Koya et Mont-Koya.');
   assert.equal((html.match(/<a /g) || []).length, 6);
