@@ -77,7 +77,7 @@ export const days = [
     meals: 'Déjeuner libre. Dîner non précisé.',
   })),
   { day: 12, title: 'Sayonara, Japon', route: 'Tokyo ✈ Paris', tag: 'Transport', image: photos.tokyoAirport, alt: 'Aéroport de Tokyo au départ du Japon', distance: '', stay: 'Nuit en vol', text: 'Départ de Tokyo Narita en soirée pour Helsinki, puis correspondance vers Paris le lendemain.', items: ['AY0074 · Tokyo NRT 23h05 → Helsinki 05h55 le 29 mai'], meals: 'Repas : selon les prestations aériennes.' },
-  { day: 13, title: 'Des souvenirs plein les valises', route: 'Arrivée à Paris', tag: 'Transport', image: photos.parisCdg, alt: 'Aéroport Paris-Charles-de-Gaulle à l’arrivée', distance: '', stay: 'Retour à la maison', text: 'Dernière correspondance à Helsinki et arrivée à Paris CDG à 09h40.', items: ['AY1571 · Helsinki 07h35 → Paris CDG 09h40'], meals: 'Repas : selon les prestations aériennes.' },
+  { day: 13, title: 'Des souvenirs plein les valises', route: 'Arrivée à Paris', tag: 'Transport', image: '/fuji.svg', alt: 'Estampe du mont Fuji au soleil levant', distance: '', stay: 'Retour à la maison', text: 'Dernière correspondance à Helsinki et arrivée à Paris CDG à 09h40.', items: ['AY1571 · Helsinki 07h35 → Paris CDG 09h40'], meals: 'Repas : selon les prestations aériennes.' },
 ];
 
 export const flights = [
