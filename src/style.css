@@ -181,28 +181,30 @@ h2 em { color: var(--red); font-weight: 400; }
 .search-field:focus-within { outline: 2px solid var(--red); outline-offset: 2px; }
 .result-count { font-size: 1rem; color: var(--muted); margin: 15px 0 20px; }
 .day-timeline { position: relative; padding: 10px 0; }
-.day-timeline::before { content: ''; position: absolute; top: 10px; bottom: 0; left: calc(50% - 1px); width: 2px; background: var(--red); }
+.day-timeline::before { content: ''; position: absolute; top: 10px; bottom: 0; left: 22px; width: 2px; background: var(--line); }
 .day-card { position: relative; padding-bottom: 32px; scroll-margin-top: 115px; }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
-.day-date-pill { position: relative; display: flex; align-items: center; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin: 0 auto 20px; padding: 10px 18px; background: linear-gradient(110deg, var(--red), #783441); color: white; border-radius: 30px; font-size: 1rem; font-weight: 600; box-shadow: 0 3px 8px #343d3220; }
+.day-date-pill { position: relative; display: flex; align-items: center; justify-content: center; gap: 9px; width: fit-content; max-width: 100%; margin-bottom: 20px; padding: 10px 18px; background: var(--ink); color: white; border-radius: 30px; font-size: 1rem; font-weight: 600; }
 .day-date-pill .icon { width: 18px; height: 18px; }
 .day-chevron { transform: rotate(-90deg); }
 .day-card[open] .day-chevron { transform: none; }
-.day-preview { position: relative; width: calc(50% - 32px); margin-left: calc(50% + 32px); padding: 22px; background: #fffefa; border: 1px solid var(--line); border-radius: 9px; box-shadow: 0 3px 8px #343d3210; }
+.day-preview { position: relative; display: grid; grid-template-columns: 30% 1fr; column-gap: 28px; margin-left: 56px; padding: 22px; background: #fffefa; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 14px #142e4409; }
 .day-preview + .day-preview { margin-top: 20px; }
-.day-preview::before { content: ''; position: absolute; right: 100%; top: 30px; width: 32px; height: 2px; background: var(--red); }
-.day-preview::after { content: ''; position: absolute; left: -40px; top: 23px; width: 16px; height: 16px; border: 2px solid var(--red); border-radius: 50%; background: var(--paper); }
+.day-preview::before { content: ''; position: absolute; right: 100%; top: 32px; width: 34px; height: 2px; background: var(--line); }
+.day-preview::after { content: ''; position: absolute; left: -42px; top: 25px; width: 10px; height: 10px; border: 3px solid var(--paper); border-radius: 50%; background: var(--red); box-shadow: 0 0 0 1px var(--red); }
+.day-thumbnail { position: relative; grid-row: 1 / 5; overflow: hidden; border-radius: 7px; background: var(--blush); }
+.day-thumbnail img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
 .day-preview-heading { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
-.day-symbol { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 8px; background: #f0e0df; color: var(--red); }
-.day-preview h3 { font: 23px/1.4 var(--serif); margin: 0 0 8px; }
+.day-symbol { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--blush); color: var(--red); }
+.day-preview h3 { font: 26px/1.3 var(--serif); margin: 0 0 6px; }
 .day-preview h3 button { background: transparent; padding: 0; text-align: left; }
 .day-preview h3 button:hover { color: var(--red); }
 .day-preview p { color: var(--muted); margin-bottom: 14px; }
 .day-preview .day-duration { display: flex; gap: 6px; align-items: center; font-size: 1rem; margin: 0; }
 .day-duration .icon { width: 16px; height: 16px; color: var(--red); }
-.day-preview-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
-.day-preview-actions .small-tag { background: #f0e0df; color: var(--red); padding: 4px 10px; border-radius: 20px; letter-spacing: 0; }
+.day-preview-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
+.day-preview-actions .small-tag { background: var(--blush); color: var(--red); padding: 4px 10px; border-radius: 20px; letter-spacing: 0; }
 .day-preview-actions button { min-height: 44px; }
 .day-image-wrap { position: relative; height: 300px; overflow: hidden; background: #dae0d4; border-radius: 7px; margin-bottom: 20px; }
 .day-image-wrap::after, .hotel-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #132d3528, transparent); pointer-events: none; }
@@ -407,9 +409,12 @@ summary::-webkit-details-marker { display: none; }
   .hotel-grid { grid-template-columns: 1fr; gap: 23px; }
   .day-timeline::before { left: 11px; }
   .day-date-pill { margin-left: 0; padding: 10px 12px; gap: 6px; text-align: left; }
-  .day-preview { width: calc(100% - 40px); margin-left: 40px; padding: 18px; }
-  .day-preview::before { width: 29px; }
-  .day-preview::after { left: -37px; }
+  .day-preview { display: block; margin-left: 30px; padding: 16px; }
+  .day-preview::before { width: 19px; }
+  .day-preview::after { left: -27px; }
+  .day-thumbnail { height: clamp(145px, 46vw, 245px); margin-bottom: 18px; }
+  .day-preview h3 { font-size: 23px; }
+  .day-symbol { display: none; }
   .day-image-wrap { height: 215px; }
   .day-dialog-body { padding: 20px; }
   .day-dialog-navigation { gap: 8px; }
@@ -468,11 +473,11 @@ summary::-webkit-details-marker { display: none; }
   .day-timeline::before, .day-preview::before, .day-preview::after, .day-chevron, .day-symbol, .day-preview-actions, .day-preview > p { display: none !important; }
   .day-card { padding-bottom: 0; }
   .day-date-pill { background: none; color: black; margin: 0; padding: 0 15px; }
-  .day-preview { width: 100%; margin: 0; padding: 15px; border: 0; }
+  .day-preview { display: block; margin: 0; padding: 15px; border: 0; }
   .day-preview h3 { margin: 0; }
   .day-preview-heading { margin: 0; }
   .day-detail[hidden] { display: block !important; }
-  .day-image-wrap, .hotel-image { display: none; }
+  .day-thumbnail, .day-image-wrap, .hotel-image { display: none; }
   .day-detail { padding: 15px; }
   .day-card, .info-accordion { content-visibility: visible; }
   .practical-section { background: white; padding: 25px 0; }

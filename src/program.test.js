@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import * as data from './data.js';
 import { mapPlaces } from './map-data.js';
@@ -41,7 +41,7 @@ const app = { innerHTML: '' };
 const source = readFileSync(new URL('./main.js', import.meta.url), 'utf8')
   .split('\ninitImageFallbacks();')[0]
   .replace(/^import .*;\r?$/gm, '');
-runInNewContext(source, { ...data, linkPlaces, document: { querySelector: () => app } });
+runInNewContext(source, { ...data, mapPlaces, linkPlaces, document: { querySelector: () => app } });
 
 test('the header has an accessible icon link to the travel journal repository', () => {
   const header = app.innerHTML.match(/<header[\s\S]*?<\/header>/)[0];
@@ -113,6 +113,22 @@ test('multi-stop days show separate chronological stage cards under a single dat
       assert.ok(!previews.some(([preview]) => preview.includes(`<p>${linkPlaces(day.text)}</p>`)));
     }
   }
+});
+
+test('every timeline stage has a lazy local thumbnail matching its destination', () => {
+  const previews = [...app.innerHTML.matchAll(/<article class="day-preview">([\s\S]*?)<\/article>/g)];
+  const thumbnails = previews.map(([, preview]) => {
+    const image = preview.match(/class="day-thumbnail"><img src="(\/[^"]+)" alt="([^"]+)"[^>]*>/);
+    assert.ok(image);
+    assert.match(image[0], /loading="lazy"/);
+    assert.ok(statSync(new URL(`../public${image[1]}`, import.meta.url)).isFile());
+    if (image[1].endsWith('.svg')) assert.match(image[2], /illustration|estampe/i);
+    return image[1];
+  });
+  assert.deepEqual(thumbnails.slice(1, 5), [
+    '/thumbnails/osaka.webp', '/thumbnails/mont-koya.webp',
+    '/thumbnails/nara.webp', '/thumbnails/kyoto.webp',
+  ]);
 });
 
 test('searching stage text keeps its whole day and category filtering still applies', () => {

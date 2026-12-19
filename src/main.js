@@ -1,5 +1,6 @@
 import './style.css';
 import { initTripMap } from './trip-map.js';
+import { mapPlaces } from './map-data.js';
 import { linkPlaces, initDayDialog, initImageFallbacks } from './program.js';
 import { hotels, days, flights, highlights, included, excluded, important, formalities, practical, checklist } from './data.js';
 
@@ -31,6 +32,15 @@ const dateLabel = (day) => new Intl.DateTimeFormat('fr-FR', { day: 'numeric', mo
 const timelineDate = (day) => new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(2027, 4, 16 + day)));
 const mapLink = (query) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query + ', Japon')}`;
 const externalLink = (href, label) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label} ${icon('external')}</a>`;
+
+function stageThumbnail(day, stage) {
+  const place = mapPlaces.find(({ id }) => id === stage.placeId);
+  const image = place?.image ?? day.image;
+  const photo = image.match(/^\/([\w-]+)\.(?:png|jpg)$/);
+  const src = photo ? `/thumbnails/${photo[1]}.webp` : '/fuji.svg';
+  const alt = place?.imageAlt ?? (photo ? day.alt : 'Estampe du mont Fuji au soleil levant');
+  return `<div class="day-thumbnail"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" width="640" height="420"></div>`;
+}
 
 document.querySelector('#app').innerHTML = `
   <header class="site-header">
@@ -120,6 +130,7 @@ document.querySelector('#app').innerHTML = `
           <details class="day-card" id="jour-${day.day}" data-category="${day.tag}" open>
             <summary class="day-date-pill"><span class="day-chevron" aria-hidden="true">⌄</span>${icon('calendar')}<span>J${String(day.day).padStart(2, '0')} · ${timelineDate(day.day)}</span></summary>
             ${(day.stages || [day]).map((stage, index) => `<article class="day-preview">
+              ${stageThumbnail(day, stage)}
               <div class="day-preview-heading"><span class="day-symbol">${icon(day.tag === 'Transport' ? 'plane' : day.tag === 'Nature' ? 'mountain' : day.tag === 'Ville' ? 'city' : 'temple')}</span><div><h3><button type="button" data-open-day="${day.day}">${stage.title}</button></h3>${index === 0 ? `<p class="day-duration">${icon('calendar')}${day.stages ? 'Trajet de la journée : ' : ''}${day.distance || 'Durée non précisée'}</p>` : ''}</div></div>
               <p class="day-route">${linkPlaces(stage.route)}</p>
               <p>${linkPlaces(stage.text)}</p>
