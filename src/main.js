@@ -1,7 +1,8 @@
 import './style.css';
 import { initTripMap } from './trip-map.js';
+import { mapPlaces } from './map-data.js';
 import { linkPlaces, initDayDialog, initImageFallbacks } from './program.js';
-import { photos, hotels, days, flights, highlights, included, excluded, important, formalities, practical, checklist } from './data.js';
+import { hotels, days, flights, highlights, included, excluded, important, formalities, practical, checklist } from './data.js';
 
 const paths = {
   arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
@@ -19,6 +20,7 @@ const paths = {
   search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
   print: '<path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6Z"/>',
+  github: '<path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.69.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91a4.25 4.25 0 0 1 1.14 2.95c0 4.23-2.57 5.16-5.02 5.43.4.34.75 1 .75 2.04v3.01c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   external: '<path d="M14 3h7v7m0-7L10 14m0-10H3v17h17v-7"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>',
@@ -31,43 +33,55 @@ const timelineDate = (day) => new Intl.DateTimeFormat('fr-FR', { weekday: 'long'
 const mapLink = (query) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query + ', Japon')}`;
 const externalLink = (href, label) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label} ${icon('external')}</a>`;
 
+function stageThumbnail(day, stage) {
+  const place = mapPlaces.find(({ id }) => id === stage.placeId);
+  const image = place?.image ?? day.image;
+  const photo = image.match(/^\/([\w-]+)\.(?:png|jpg)$/);
+  const src = photo ? `/thumbnails/${photo[1]}.webp` : '/fuji.svg';
+  const alt = place?.imageAlt ?? (photo ? day.alt : 'Estampe du mont Fuji au soleil levant');
+  return `<div class="day-thumbnail"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" width="640" height="420"></div>`;
+}
+
 document.querySelector('#app').innerHTML = `
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#accueil" aria-label="Merveilles du Japon, accueil"><span class="brand-seal" lang="ja">日</span><span>Japon <b>2027</b><small>LE CARNET DE VOYAGE</small></span></a>
+      <a class="brand" href="#accueil" aria-label="Merveilles du Japon, accueil">Japon <b>2027</b></a>
       <button class="menu-button" aria-label="Ouvrir la navigation" aria-expanded="false" aria-controls="navigation">${icon('menu')}</button>
       <nav id="navigation" aria-label="Navigation principale">
-        <a href="#accueil" class="active">${icon('sun')}L’essentiel</a>
-        <a href="#itineraire">${icon('pin')}La carte</a>
-        <a href="#programme">${icon('calendar')}Le programme</a>
-        <a href="#hebergements">${icon('moon')}Hébergements</a>
-        <a href="#vols">${icon('plane')}Les vols</a>
-        <a href="#pratique">${icon('compass')}Infos pratiques</a>
+        <a href="#accueil" class="active">Accueil</a>
+        <a href="#itineraire">Carte</a>
+        <a href="#programme">Programme</a>
+        <a href="#hebergements">Hébergements</a>
+        <a href="#vols">Vols</a>
+        <a href="#pratique">Infos pratiques</a>
       </nav>
-      <button class="print-button" data-print>${icon('print')}<span>Mon carnet</span></button>
+      <div class="header-actions">
+        <a class="repo-link" href="https://github.com/frkim/japon2027-13j" target="_blank" rel="noopener noreferrer" aria-label="Dépôt GitHub du carnet (nouvel onglet)" title="Voir le dépôt GitHub">${icon('github')}</a>
+        <button class="print-button" data-print aria-label="Imprimer mon carnet">${icon('print')}<span>Mon carnet</span></button>
+      </div>
     </div>
   </header>
   <main id="contenu">
     <section id="accueil" class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="${photos.fuji}" alt="Le Mont Fuji, sommet emblématique du Japon" fetchpriority="high" />
-      <div class="hero-shade"></div>
+      <div class="hero-art"><img class="hero-image" src="/fuji.svg" alt="Estampe du mont Fuji au soleil levant, entre lac, pagode et cerisiers" fetchpriority="high"></div>
       <div class="hero-content">
-        <p class="eyebrow hero-eyebrow"><span></span> L’ART DE DÉCOUVRIR · MAI 2027</p>
+        <p class="eyebrow hero-eyebrow">CARNET DE VOYAGE &nbsp;·&nbsp; MAI&nbsp;2027</p>
         <h1 id="hero-title">Merveilles<br>du <em>Japon.</em></h1>
         <p class="hero-description">Des temples paisibles de Kyoto aux lumières de Tokyo.<br> Treize jours pour rencontrer un pays extraordinaire.</p>
-        <a class="button button-light" href="#programme">Explorer le voyage ${icon('arrow')}</a>
+        <div class="hero-actions">
+          <a class="button" href="#programme">Explorer le voyage ${icon('arrow')}</a>
+          <a class="map-link" href="#itineraire">${icon('pin')} Voir la carte</a>
+        </div>
       </div>
-      <div class="hero-japanese" lang="ja" aria-hidden="true">日本の旅<span>LE VOYAGE, AUTREMENT.</span></div>
-      <div class="hero-bottom"><span>${icon('pin')} De Mont-Koya à Tokyo</span><span>35°21′ N · 138°43′ E</span></div>
-      <span class="photo-caption">Photographie d’ambiance · Mont Fuji</span>
+      <span class="hero-bottom">${icon('pin')} Mont Fuji &nbsp; · &nbsp; 35°21′ N &nbsp; 138°43′ E</span>
     </section>
 
     <div class="container">
       <section class="trip-stats" aria-label="Le voyage en bref">
-        <div>${icon('calendar')}<span><small>LE RENDEZ-VOUS</small><strong>17 — 29 mai 2027</strong></span></div>
-        <div>${icon('sun')}<span><small>LE TEMPS DE DÉCOUVRIR</small><strong>13 jours <i>/</i> 10 nuits</strong></span></div>
-        <div>${icon('plane')}<span><small>ON VOUS EMMÈNE</small><strong>Avec Finnair</strong></span></div>
-        <div class="countdown"><span class="status-dot"></span><span><small>L’AVENTURE APPROCHE</small><strong id="countdown">Cap sur le Japon</strong></span></div>
+        <div>${icon('calendar')}<span><small>Dates du voyage</small><strong>17 — 29 mai 2027</strong></span></div>
+        <div>${icon('moon')}<span><small>Durée</small><strong>13 jours <i>/</i> 10 nuits</strong></span></div>
+        <div>${icon('plane')}<span><small>Compagnie</small><strong>Finnair</strong></span></div>
+        <div class="countdown">${icon('sun')}<span><small>Compte à rebours</small><strong id="countdown">Cap sur le Japon</strong></span></div>
       </section>
 
       <section class="intro section-space" aria-labelledby="intro-title">
@@ -116,6 +130,7 @@ document.querySelector('#app').innerHTML = `
           <details class="day-card" id="jour-${day.day}" data-category="${day.tag}" open>
             <summary class="day-date-pill"><span class="day-chevron" aria-hidden="true">⌄</span>${icon('calendar')}<span>J${String(day.day).padStart(2, '0')} · ${timelineDate(day.day)}</span></summary>
             ${(day.stages || [day]).map((stage, index) => `<article class="day-preview">
+              ${stageThumbnail(day, stage)}
               <div class="day-preview-heading"><span class="day-symbol">${icon(day.tag === 'Transport' ? 'plane' : day.tag === 'Nature' ? 'mountain' : day.tag === 'Ville' ? 'city' : 'temple')}</span><div><h3><button type="button" data-open-day="${day.day}">${stage.title}</button></h3>${index === 0 ? `<p class="day-duration">${icon('calendar')}${day.stages ? 'Trajet de la journée : ' : ''}${day.distance || 'Durée non précisée'}</p>` : ''}</div></div>
               <p class="day-route">${linkPlaces(stage.route)}</p>
               <p>${linkPlaces(stage.text)}</p>
@@ -168,7 +183,7 @@ document.querySelector('#app').innerHTML = `
     </section>
     <section class="closing container"><span lang="ja" aria-hidden="true">またね</span><p class="eyebrow">IL Y A DES VOYAGES QUI RESTENT.</p><h2>Celui-ci en fera <em>partie.</em></h2><a class="text-link" href="#accueil">Revenir au début ↑</a></section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#accueil"><span class="brand-seal" lang="ja">日</span><span>Japon <b>2027</b><small>MERVEILLES DU JAPON</small></span></a><p>17 — 29 mai 2027 · 13 jours / 10 nuits<br>Un carnet pour ne rien oublier.</p><div><button class="text-link" data-print>${icon('print')} Imprimer mon carnet</button><small>Photos d’ambiance : <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a> · photos des hébergements fournies pour le carnet · illustration de secours originale</small></div></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#accueil">Japon <b>2027</b></a><p>17 — 29 mai 2027 · 13 jours / 10 nuits<br>Un carnet pour ne rien oublier.</p><div><button class="text-link" data-print>${icon('print')} Imprimer mon carnet</button><small>Photos d’ambiance : <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a> · photos des hébergements fournies pour le carnet · illustrations originales</small></div></div></footer>
 `;
 
 initImageFallbacks();

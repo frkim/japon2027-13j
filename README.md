@@ -8,9 +8,11 @@ euros/yens et impression de l’intégralité du carnet, même après filtrage.
 Les textes principaux sont affichés en 18 px et les informations secondaires en
 16 px avec les réglages par défaut du navigateur, y compris sur mobile. Les
 tailles en `rem` respectent la taille de police choisie dans le navigateur.
+Les animations de la couverture, des fiches et de la frise respectent la
+préférence de réduction des animations du système.
 
 Le programme se lit sur une frise verticale avec des dates repliables. Une même
-journée peut regrouper plusieurs vignettes, une par étape, dans l’ordre du parcours.
+journée peut regrouper plusieurs vignettes illustrées, une par étape, dans l’ordre du parcours.
 Les distances et durées indiquées concernent l’ensemble de la journée. Les
 boutons des étapes ouvrent une fiche illustrée ; les flèches précédent/suivant
 (ou ← / → au clavier) parcourent les journées affichées après filtrage. Échap
@@ -127,7 +129,11 @@ ont été fournies pour le carnet et sont conservées localement. La photo
 d’ambiance du [Mont Fuji](https://images.unsplash.com/photo-1490806843957-31f4c9a91c65)
 provient d’Unsplash ([licence](https://unsplash.com/license)). La photo du
 Mont-Koya, également fournie pour le carnet, est conservée localement.
-L’illustration SVG locale prend le relais si une photo échoue.
+La frise utilise des miniatures locales de 640 px de large, générées à partir
+de ces photos (par exemple `cwebp -q 79 -resize 640 0 public/osaka.png -o public/thumbnails/osaka.webp`).
+Une étape peut préciser un `placeId` de la carte pour remplacer l’image de la
+journée. L’estampe originale `public/fuji.svg` illustre la couverture et les
+étapes sans photo locale. `public/landscape.svg` prend le relais en cas d’erreur.
 Les polices Google Fonts disposent de polices système de secours. Les photos
 d’ambiance, polices distantes et tuiles OpenStreetMap nécessitent une connexion.
 Leaflet est livré avec le site ; les repères, leur liste, le programme, la
